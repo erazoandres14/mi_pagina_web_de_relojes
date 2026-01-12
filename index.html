@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ÉCLAT Watches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FUENTE ELEGANTE -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #c9a24d;
+    --dark: #0e0e0e;
+    --light: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--dark);
+    color: var(--light);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    letter-spacing: 3px;
+    animation: fadeIn 1.5s ease;
+}
+
+header p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #ccc;
+    animation: fadeIn 2.2s ease;
+}
+
+header span {
+    color: var(--gold);
+}
+
+/* SECCIÓN PRODUCTOS */
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+/* GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* TARJETA */
+.card {
+    background: linear-gradient(145deg, #111, #000);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .6s ease, box-shadow .6s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(201,162,77,0.15), transparent);
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 30px 80px rgba(0,0,0,.7);
+}
+
+.card img {
+    width: 100%;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,.8));
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-top: 25px;
+    font-size: 1.5rem;
+}
+
+.card p {
+    color: #aaa;
+    margin: 10px 0 20px;
+}
+
+.price {
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 20px;
+    padding: 14px 28px;
+    border-radius: 30px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-size: .95rem;
+    cursor: pointer;
+    transition: all .4s ease;
+}
+
+button:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 25px rgba(201,162,77,.6);
+}
+
+/* FOOTER */
+footer {
+    padding: 40px;
+    text-align: center;
+    font-size: .9rem;
+    color: #777;
+    border-top: 1px solid #222;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>ÉCLAT <span>Watches</span></h1>
+        <p>Relojes de alta gama diseñados para la excelencia</p>
+    </div>
+</header>
+
+<section>
+    <h2 class="section-title reveal">Colección Exclusiva</h2>
+
+    <div class="products">
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3" alt="Reloj lujo">
+            <h3>Chronos Royale</h3>
+            <p>Movimiento suizo · Zafiro · Oro rosa</p>
+            <div class="price">$12.800 USD</div>
+            <button>Comprar</button>
+        </div>
+
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1518544888061-4b6b3f7f2d7d" alt="Reloj lujo">
+            <h3>Aurum Noir</h3>
+            <p>Edición limitada · Automático</p>
+            <div class="price">$18.450 USD</div>
+            <button>Comprar</button>
+        </div>
+
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade" alt="Reloj lujo">
+            <h3>Imperium X</h3>
+            <p>Diseño exclusivo · Titanio</p>
+            <div class="price">$24.900 USD</div>
+            <button>Comprar</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 ÉCLAT Watches · Alta relojería
+</footer>
+
+<script>
+/* EFECTO SCROLL */
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+    reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const visible = window.innerHeight - 100;
+        if (top < visible) {
+            el.classList.add('active');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
